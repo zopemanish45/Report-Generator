@@ -1,0 +1,252 @@
+[
+  {
+    "id": 1001,
+    "orderDate": "2025-08-01",
+    "customer": "Acme Corp",
+    "status": "Shipped",
+    "city": "Mumbai",
+    "amount": 12999.5,
+    "items": 3,
+    "channel": "Online"
+  },
+  {
+    "id": 1002,
+    "orderDate": "2025-08-03",
+    "customer": "Blue Ocean Ltd",
+    "status": "Processing",
+    "city": "Delhi",
+    "amount": 5799.0,
+    "items": 1,
+    "channel": "Retail"
+  },
+  {
+    "id": 1003,
+    "orderDate": "2025-08-05",
+    "customer": "Cloud Nine",
+    "status": "Cancelled",
+    "city": "Bengaluru",
+    "amount": 0.0,
+    "items": 0,
+    "channel": "Online"
+  },
+  {
+    "id": 1004,
+    "orderDate": "2025-08-09",
+    "customer": "Delta Logistics",
+    "status": "Shipped",
+    "city": "Hyderabad",
+    "amount": 22999.0,
+    "items": 4,
+    "channel": "Online"
+  },
+  {
+    "id": 1005,
+    "orderDate": "2025-08-11",
+    "customer": "Everest Foods",
+    "status": "Delivered",
+    "city": "Pune",
+    "amount": 3499.99,
+    "items": 2,
+    "channel": "Retail"
+  },
+  {
+    "id": 1006,
+    "orderDate": "2025-08-15",
+    "customer": "Future Tech",
+    "status": "Delivered",
+    "city": "Chennai",
+    "amount": 15799.0,
+    "items": 6,
+    "channel": "Online"
+  },
+  {
+    "id": 1007,
+    "orderDate": "2025-08-17",
+    "customer": "Green Leaf",
+    "status": "Processing",
+    "city": "Kolkata",
+    "amount": 8999.5,
+    "items": 5,
+    "channel": "Wholesale"
+  },
+  {
+    "id": 1008,
+    "orderDate": "2025-08-18",
+    "customer": "Harmony Traders",
+    "status": "Shipped",
+    "city": "Jaipur",
+    "amount": 11250.0,
+    "items": 3,
+    "channel": "Retail"
+  },
+  {
+    "id": 1009,
+    "orderDate": "2025-08-19",
+    "customer": "Infinity Solutions",
+    "status": "Delivered",
+    "city": "Lucknow",
+    "amount": 7450.75,
+    "items": 2,
+    "channel": "Online"
+  },
+  {
+    "id": 1010,
+    "orderDate": "2025-08-20",
+    "customer": "Jupiter Enterprises",
+    "status": "Processing",
+    "city": "Ahmedabad",
+    "amount": 13999.0,
+    "items": 7,
+    "channel": "Wholesale"
+  },
+  {
+    "id": 1011,
+    "orderDate": "2025-08-21",
+    "customer": "Krypton Labs",
+    "status": "Delivered",
+    "city": "Surat",
+    "amount": 4299.99,
+    "items": 1,
+    "channel": "Retail"
+  },
+  {
+    "id": 1012,
+    "orderDate": "2025-08-22",
+    "customer": "Luminous Ltd",
+    "status": "Shipped",
+    "city": "Nagpur",
+    "amount": 9899.5,
+    "items": 4,
+    "channel": "Online"
+  },
+  {
+    "id": 1013,
+    "orderDate": "2025-08-23",
+    "customer": "Matrix Infotech",
+    "status": "Cancelled",
+    "city": "Indore",
+    "amount": 0.0,
+    "items": 0,
+    "channel": "Retail"
+  },
+  {
+    "id": 1014,
+    "orderDate": "2025-08-24",
+    "customer": "Neptune Services",
+    "status": "Delivered",
+    "city": "Bhopal",
+    "amount": 6499.0,
+    "items": 3,
+    "channel": "Online"
+  },
+  {
+    "id": 1015,
+    "orderDate": "2025-08-25",
+    "customer": "Orion Retailers",
+    "status": "Processing",
+    "city": "Patna",
+    "amount": 8750.5,
+    "items": 2,
+    "channel": "Retail"
+  },
+  {
+    "id": 1016,
+    "orderDate": "2025-08-26",
+    "customer": "Phoenix Textiles",
+    "status": "Shipped",
+    "city": "Chandigarh",
+    "amount": 13250.0,
+    "items": 5,
+    "channel": "Wholesale"
+  },
+  {
+    "id": 1017,
+    "orderDate": "2025-08-27",
+    "customer": "Quantum Foods",
+    "status": "Delivered",
+    "city": "Coimbatore",
+    "amount": 7999.99,
+    "items": 3,
+    "channel": "Online"
+  },
+  {
+    "id": 1018,
+    "orderDate": "2025-08-28",
+    "customer": "Rainbow Mart",
+    "status": "Cancelled",
+    "city": "Vadodara",
+    "amount": 0.0,
+    "items": 0,
+    "channel": "Retail"
+  },
+  {
+    "id": 1019,
+    "orderDate": "2025-08-29",
+    "customer": "Starline Pvt Ltd",
+    "status": "Shipped",
+    "city": "Rajkot",
+    "amount": 15499.5,
+    "items": 6,
+    "channel": "Online"
+  },
+  {
+    "id": 1020,
+    "orderDate": "2025-08-30",
+    "customer": "Titan Industries",
+    "status": "Delivered",
+    "city": "Thane",
+    "amount": 5699.0,
+    "items": 2,
+    "channel": "Retail"
+  },
+  {
+    "id": 1021,
+    "orderDate": "2025-08-31",
+    "customer": "Umbrella Corp",
+    "status": "Processing",
+    "city": "Noida",
+    "amount": 9450.0,
+    "items": 4,
+    "channel": "Wholesale"
+  },
+  {
+    "id": 1022,
+    "orderDate": "2025-09-01",
+    "customer": "Venus Electronics",
+    "status": "Shipped",
+    "city": "Gurgaon",
+    "amount": 18999.99,
+    "items": 8,
+    "channel": "Online"
+  },
+  {
+    "id": 1023,
+    "orderDate": "2025-09-02",
+    "customer": "WaveTech Systems",
+    "status": "Delivered",
+    "city": "Mumbai",
+    "amount": 10500.0,
+    "items": 2,
+    "channel": "Online"
+  },
+  {
+    "id": 1024,
+    "orderDate": "2025-09-03",
+    "customer": "Xpress Logistics",
+    "status": "Shipped",
+    "city": "Delhi",
+    "amount": 15500.0,
+    "items": 5,
+    "channel": "Wholesale"
+  },
+  {
+    "id": 1025,
+    "orderDate": "2025-09-04",
+    "customer": "Yellow Star Foods",
+    "status": "Processing",
+    "city": "Bengaluru",
+    "amount": 6400.0,
+    "items": 3,
+    "channel": "Retail"
+  }
+]
