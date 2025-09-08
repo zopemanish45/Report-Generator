@@ -73,96 +73,18 @@
 //     </div>
 //   );
 // }
-
-
-// import React from "react";
-// import { Routes, Route } from "react-router-dom";
-// import Layout from "./components/Layout";
-// import "./App.css"
-// // Pages
-// import Dashboard from "./pages/Dashboard";
-// import Reports from "./pages/Reports";
-// import Settings from "./pages/Settings";
-
-// export default function App() {
-//   return (
-//     <Routes>
-//       {/* Wrap all routes with the Layout (sidebar + topbar) */}
-//       <Route path="/" element={<Layout />}>
-//         <Route index element={<Dashboard />} />
-//         <Route path="dashboard" element={<Dashboard />} />
-//         <Route path="reports" element={<Reports />} />
-//         <Route path="settings" element={<Settings />} />
-//       </Route>
-//     </Routes>
-//   );
-// }
-
-
-// import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-// import Layout from "./components/Layout";
-// import Home from "./pages/Home";        // ✅ new
-// import Dashboard from "./pages/Dashboard";
-// import Reports from "./pages/Reports";
-// import Settings from "./pages/Settings";
-
-// export default function App() {
-//   return (
-//     <Router>
-//       <Layout>
-//         <Routes>
-//           {/* Default route → Home */}
-//           <Route path="/" element={<Navigate to="/home" replace />} />
-          
-//           <Route path="/home" element={<Home />} />        {/* ✅ Home page */}
-//           <Route path="/dashboard" element={<Dashboard />} />
-//           <Route path="/reports" element={<Reports />} />
-//           <Route path="/settings" element={<Settings />} />
-//         </Routes>
-//       </Layout>
-//     </Router>
-//   );
-// }
-// src/App.jsx
-// import { Routes, Route } from "react-router-dom";
-// import Layout from "./components/Layout";
-
-// import Dashboard from "./pages/Dashboard";
-// import Settings from "./pages/Settings";
-// import Home from "./pages/Home";
-
-// import "./App.css";
-
-// export default function App() {
-//   return (
-//     <Routes>
-//       <Route path="/" element={<Layout />}>
-//         <Route index element={<Home />} />
-//         <Route path="dashboard" element={<Dashboard />} />
-//         <Route path="settings" element={<Settings />} />
-//       </Route>
-//     </Routes>
-//   );
-// }
-
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
-
 import Dashboard from "./pages/Dashboard";
 import Settings from "./pages/Settings";
-
 import "./App.css";
 
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
-        {/* Default page is Dashboard */}
         <Route index element={<Dashboard />} />  
-        
-        {/* Explicit dashboard route */}
         <Route path="dashboard" element={<Dashboard />} />
-        
         <Route path="settings" element={<Settings />} />
       </Route>
     </Routes>

@@ -5,7 +5,6 @@ export default function FilterForm({ rows, onFilter }) {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
 
-  // Collect unique status values dynamically
   const statusOptions = [...new Set(rows.map((r) => r.status))];
 
   const handleFilter = () => {
@@ -29,7 +28,6 @@ export default function FilterForm({ rows, onFilter }) {
 
   return (
     <div className="flex flex-wrap items-center gap-4">
-      {/* Search */}
       <input
         type="text"
         placeholder="Search..."
@@ -40,8 +38,6 @@ export default function FilterForm({ rows, onFilter }) {
         }}
         className="px-3 py-2 border rounded-lg shadow-sm text-sm w-64 focus:outline-none focus:ring-2 focus:ring-blue-400"
       />
-
-      {/* Status Dropdown */}
       <select
         value={status}
         onChange={(e) => {

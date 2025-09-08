@@ -1,7 +1,6 @@
 import React from "react";
 import { TrendingUp, Package, Truck, CheckCircle2 } from "lucide-react";
 
-// Inline currency formatter
 const formatCurrency = (value) => {
   if (typeof value !== "number") return value;
   return `₹${value.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

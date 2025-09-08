@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -22,7 +21,6 @@ export default function Sidebar({ isOpen, onClose }) {
       className={`fixed top-0 left-0 h-full bg-slate-800 text-white w-56 z-50 transform transition-transform duration-300
       ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
     >
-      {/* Header */}
       <div className="flex items-center justify-between p-4 border-b border-slate-700">
         <h1 className="text-lg font-bold">Menu</h1>
         <button
@@ -32,8 +30,6 @@ export default function Sidebar({ isOpen, onClose }) {
           <X size={20} />
         </button>
       </div>
-
-      {/* Menu Items */}
       <nav className="flex-1 px-2 py-4">
         {menuItems.map((item) => (
           <Link

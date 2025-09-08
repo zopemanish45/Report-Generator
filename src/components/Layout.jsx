@@ -460,7 +460,6 @@ export default function Layout() {
   const { notifications, clearNotifications } = useNotifications();
   const unreadCount = notifications.length;
 
-  // Sync dark mode
   useEffect(() => {
     if (darkMode) document.documentElement.classList.add("dark");
     else document.documentElement.classList.remove("dark");
@@ -474,7 +473,6 @@ export default function Layout() {
 
   return (
     <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Sidebar */}
       <AnimatePresence>
         {sidebarOpen && (
           <motion.aside
@@ -484,7 +482,6 @@ export default function Layout() {
             transition={{ duration: 0.3 }}
             className="fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-800 shadow-md z-50 flex flex-col"
           >
-            {/* Sidebar Header */}
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700">
               <span className="text-lg font-bold text-blue-600 dark:text-blue-400">
                 📊 Dashboard
@@ -493,8 +490,6 @@ export default function Layout() {
                 <X size={20} className="text-gray-600 dark:text-gray-300" />
               </button>
             </div>
-
-            {/* Menu Items */}
             <nav className="flex-1 mt-2">
               {menuItems.map((item) => {
                 const active = location.pathname === item.path;
@@ -502,7 +497,7 @@ export default function Layout() {
                   <Link
                     key={item.path}
                     to={item.path}
-                    onClick={() => setSidebarOpen(false)} // auto close after click
+                    onClick={() => setSidebarOpen(false)} 
                     className={`flex items-center gap-3 px-4 py-2 rounded-md mx-2 my-1 transition ${
                       active
                         ? "bg-blue-500 text-white"
@@ -518,20 +513,14 @@ export default function Layout() {
           </motion.aside>
         )}
       </AnimatePresence>
-
-      {/* Overlay for mobile */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-30 z-40"
           onClick={() => setSidebarOpen(false)}
         />
       )}
-
-      {/* Main Content */}
       <div className="flex-1 flex flex-col">
-        {/* Navbar */}
         <header className="flex items-center justify-between bg-white dark:bg-gray-800 shadow px-6 py-3 border-b dark:border-gray-700">
-          {/* Left: Hamburger + Search */}
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -539,8 +528,6 @@ export default function Layout() {
             >
               <Menu size={22} className="text-gray-700 dark:text-gray-200" />
             </button>
-
-            {/* Search Bar */}
             <div className="flex items-center bg-gray-100 dark:bg-gray-700 px-3 py-2 rounded-lg w-80">
               <Search size={18} className="text-gray-500 dark:text-gray-300" />
               <input
@@ -550,18 +537,13 @@ export default function Layout() {
               />
             </div>
           </div>
-
-          {/* Right Controls */}
           <div className="flex items-center gap-6">
-            {/* Dark Mode */}
             <button
               onClick={() => setDarkMode(!darkMode)}
               className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
             >
               {darkMode ? <Sun size={18} className="text-yellow-400" /> : <Moon size={18} />}
             </button>
-
-            {/* Notifications */}
             <div className="relative">
               <button
                 className="relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
@@ -580,8 +562,6 @@ export default function Layout() {
                   </motion.span>
                 )}
               </button>
-
-              {/* Dropdown */}
               <AnimatePresence>
                 {showDropdown && (
                   <motion.div
@@ -619,8 +599,6 @@ export default function Layout() {
                 )}
               </AnimatePresence>
             </div>
-
-            {/* Avatar */}
             <div className="flex items-center gap-2 cursor-pointer">
               <img
                 src="https://i.pravatar.cc/32"
@@ -633,8 +611,6 @@ export default function Layout() {
             </div>
           </div>
         </header>
-
-        {/* Page Content */}
         <AnimatePresence mode="wait">
           <motion.main
             key={location.pathname}

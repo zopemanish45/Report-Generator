@@ -114,7 +114,6 @@ export default function ReportTable({ rows: initialRows, onClearFilters }) {
     return sortable;
   }, [rows, sortConfig]);
 
-  // Apply search filter
   const filteredRows = sortedRows.filter((row) =>
     visibleColumns.some((col) =>
       String(row[col]).toLowerCase().includes(searchTerm.toLowerCase())
@@ -126,8 +125,6 @@ export default function ReportTable({ rows: initialRows, onClearFilters }) {
     (currentPage - 1) * rowsPerPage,
     currentPage * rowsPerPage
   );
-
-  // Inline editing handlers
   const startEdit = (rowIndex, col) => {
     setEditingCell({ row: rowIndex, col });
     setEditValue(rows[rowIndex][col]);
@@ -147,10 +144,8 @@ export default function ReportTable({ rows: initialRows, onClearFilters }) {
 
   return (
     <div className="space-y-5">
-      {/* Toolbar */}
       <div className="flex flex-col sm:flex-row justify-between items-center gap-3">
-        {/* Search + Column Toggle */}
-        <div className="flex items-center gap-3">
+       <div className="flex items-center gap-3">
           <input
             type="text"
             placeholder="Search..."

@@ -632,6 +632,7 @@
 //     </div>
 //   );
 // }
+  
 // import React, { useEffect, useState, useMemo } from "react";
 // import { motion } from "framer-motion";
 // import {
@@ -1092,25 +1093,21 @@ function useCountUp(target, duration = 2000) {
 
 export default function Dashboard() {
   const [darkMode, setDarkMode] = useState(false);
-
-  // Filters
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [city, setCity] = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
 
-  // Sorting
+ 
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
 
-  // Column Customization
+
   const allColumns = [
     "ID", "Order Date", "Customer", "Status", "City", "Amount", "Items", "Channel"
   ];
   const [visibleColumns, setVisibleColumns] = useState(allColumns);
   const [showColumnSelector, setShowColumnSelector] = useState(false);
-
-  // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 10;
 
@@ -1123,7 +1120,7 @@ export default function Dashboard() {
     setCurrentPage(1);
   };
 
-  // Filtered data
+ 
   const filteredData = useMemo(() => {
     return sampleData.filter((row) => {
       const orderDate = new Date(row.orderDate);
@@ -1140,7 +1137,7 @@ export default function Dashboard() {
     });
   }, [search, status, city, fromDate, toDate]);
 
-  // Sorted Data
+  
   const sortedData = useMemo(() => {
     let sortable = [...filteredData];
     if (sortConfig.key) {
@@ -1159,11 +1156,11 @@ export default function Dashboard() {
     return sortable;
   }, [filteredData, sortConfig]);
 
-  // Paginated data
+ 
   const totalPages = Math.ceil(sortedData.length / pageSize);
   const paginatedData = sortedData.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-  // Stats
+
   const totalReports = filteredData.length;
   const totalRevenue = filteredData.reduce((s, r) => s + (r.amount || 0), 0);
   const totalUsers = new Set(filteredData.map((r) => r.customer)).size;
@@ -1172,7 +1169,7 @@ export default function Dashboard() {
   const animatedRevenue = useCountUp(totalRevenue);
   const animatedUsers = useCountUp(totalUsers);
 
-  // Charts Data
+
   const monthlyRevenue = filteredData.reduce((acc, row) => {
     const month = new Date(row.orderDate).toLocaleString("default", { month: "short" });
     acc[month] = (acc[month] || 0) + row.amount;
@@ -1188,7 +1185,7 @@ export default function Dashboard() {
   }, {});
   const userGrowth = Object.entries(monthlyUsers).map(([m, u]) => ({ month: m, users: u.size }));
 
-  // ---------- Export Handlers ----------
+  
   const exportCSV = () => {
     const headers = visibleColumns;
     const rows = filteredData.map(r =>
@@ -1291,7 +1288,6 @@ export default function Dashboard() {
     printWindow.print();
   };
 
-  // Column toggle handler
   const toggleColumn = (col) => {
     setVisibleColumns(prev =>
       prev.includes(col) ? prev.filter(c => c !== col) : [...prev, col]
@@ -1329,9 +1325,8 @@ export default function Dashboard() {
   return (
     <div className={darkMode ? "dark bg-gray-900 min-h-screen p-6 space-y-10" : "bg-gray-50 min-h-screen p-6 space-y-10"}>
 
-      {/* Toolbar */}
       <div className="flex justify-between items-center bg-white dark:bg-gray-800 p-4 rounded-2xl shadow">
-        <h1 className="text-xl font-bold">📊 Dashboard</h1>
+        <h1 className="text-xl font-bold">📊 Report Dashboard</h1>
         <div className="flex gap-3 items-center">
           <button onClick={() => setDarkMode(!darkMode)} className="p-2 rounded-full bg-gray-100 dark:bg-gray-700">
             {darkMode ? <Sun className="text-yellow-400" /> : <Moon className="text-gray-600" />}
@@ -1339,7 +1334,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Filters Above Stats */}
+     
       <div className="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow flex flex-wrap gap-4 items-center sticky top-0 z-10">
         <input type="text" placeholder="🔍 Search customer..." value={search}
           className="px-4 py-2 w-64 rounded-lg border dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm"
@@ -1374,8 +1369,6 @@ export default function Dashboard() {
           <RotateCcw size={14}/> Reset
         </button>
       </div>
-
-      {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {[{ title: "Reports Generated", value: animatedReports, icon: <FileText />, color: "bg-blue-500" },
           { title: "Total Revenue", value: `₹${animatedRevenue}`, icon: <DollarSign />, color: "bg-green-500" },
@@ -1391,7 +1384,6 @@ export default function Dashboard() {
         ))}
       </div>
 
-      {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} className="p-6 rounded-2xl shadow bg-white dark:bg-gray-800">
           <h2 className="font-semibold mb-4">Revenue Over Time</h2>
@@ -1419,7 +1411,6 @@ export default function Dashboard() {
         </motion.div>
       </div>
 
-      {/* Report Table */}
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
         <div className="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-indigo-500 via-purple-500 to-blue-500 text-white">
           <h2 className="text-lg font-semibold">Recent Reports</h2>
@@ -1442,7 +1433,6 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Column Selector */}
         {showColumnSelector && (
           <div className="bg-gray-100 dark:bg-gray-700 px-6 py-3 flex flex-wrap gap-4">
             {allColumns.map((col) => (
@@ -1454,7 +1444,6 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* Table */}
         <div className="overflow-x-auto">
           <table className="min-w-full border-t border-gray-200 dark:border-gray-600">
             <thead className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
@@ -1517,7 +1506,6 @@ export default function Dashboard() {
           </table>
         </div>
 
-        {/* Pagination */}
         <div className="flex justify-between items-center p-4 border-t dark:border-gray-700">
           <span className="text-sm text-gray-600 dark:text-gray-400">Page {currentPage} of {totalPages}</span>
           <div className="flex gap-2">
